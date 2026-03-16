@@ -1,0 +1,6 @@
+server:
+  port: 9090
+
+airtable:
+  base-id: ${AIRTABLE_BASE_ID}
+  api-token: ${AIRTABLE_API_TOKEN}

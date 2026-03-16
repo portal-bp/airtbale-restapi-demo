@@ -1,0 +1,50 @@
+### Get all tasks
+GET http://localhost:9090/api/tasks
+Accept: application/json
+
+###
+
+### Get task by ID
+GET http://localhost:9090/api/tasks/{{id}}
+Accept: application/json
+
+###
+
+### Create a new task
+POST http://localhost:9090/api/tasks
+Content-Type: application/json
+
+{
+  "taskName": "My new task",
+  "owner": "Ivan",
+  "status": "Open",
+  "externalId": "12345"
+}
+
+###
+
+### PATCH (partial update)
+PATCH http://localhost:9090/api/tasks/{{id}}
+Content-Type: application/json
+
+{
+  "status": "In Progress"
+}
+
+###
+
+### PUT (full update, internally uses PATCH)
+PUT http://localhost:9090/api/tasks/{{id}}
+Content-Type: application/json
+
+{
+  "taskName": "Updated task name",
+  "owner": "Ivan",
+  "status": "Done",
+  "externalId": "12345"
+}
+
+###
+
+### Delete task
+DELETE http://localhost:9090/api/tasks/{{id}}
